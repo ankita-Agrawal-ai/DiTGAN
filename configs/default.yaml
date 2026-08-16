@@ -1,0 +1,58 @@
+# DiTGAN default configuration
+
+data:
+  patch_size: 50
+  in_channels: 2          # H1 (Sentinel-1 VH) + H2 (Sentinel-2 NDWI)
+  train_dir: data/patches/train
+  val_dir: data/patches/val
+  test_dir: data/patches/test
+  batch_size: 16
+  num_workers: 4
+  augment: true
+
+diffusion:
+  timesteps: 1000
+  beta_start: 1.0e-4
+  beta_end: 0.02
+  schedule: linear         # linear | cosine
+  speckle_sigma: 0.15      # log-normal sigma for multiplicative speckle field
+  impulse_prob: 0.05       # Bernoulli probability per step for impulsive corruption
+
+dit:
+  patch_embed_size: 5       # p x p sub-patch embedding within each 50x50 input patch
+  hidden_dim: 256
+  depth: 6
+  num_heads: 8
+  mlp_ratio: 4.0
+  dropout: 0.1
+
+segmentation_gan:
+  generator_base_channels: 64
+  discriminator_base_channels: 64
+  use_spectral_norm: true
+
+loss:
+  lambda_gaussian: 1.0
+  lambda_speckle: 1.0
+  lambda_impulse: 1.0
+  lambda_denoise_adv: 0.1     # adversarial feedback into diffusion loss
+  lambda_seg_adv: 1.0
+  gamma_graph_laplacian: 0.5
+  graph_sigma: 0.5            # bandwidth for adjacency weights (Eq. 20)
+
+training:
+  epochs: 200
+  diffusion_warmup_epochs: 20
+  lr_dit: 2.0e-4
+  lr_generator: 2.0e-4
+  lr_discriminator: 2.0e-4
+  optimizer: adam
+  beta1: 0.5
+  beta2: 0.999
+  weight_decay: 0.0
+  grad_clip: 1.0
+  checkpoint_dir: checkpoints
+  log_dir: runs/ditgan
+  save_every: 5
+  seed: 42
+  device: cuda
