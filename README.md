@@ -1,6 +1,6 @@
-# DiTGAN: A Generalized Diffusion Transformer Framework for Heterogeneous Noise Modeling in Multi-Modal Satellite Imagery for Flood Mapping
+# TIDE: A Generalized Diffusion Transformer Framework for Heterogeneous Noise Modeling in Multi-Modal Satellite Imagery for Flood Mapping
 
-Official PyTorch implementation of **DiTGAN**, a unified diffusion-transformer-guided
+Official PyTorch implementation of **TIDE**, a unified diffusion-transformer-guided
 adversarial framework for multi-modal (Sentinel-1 SAR + Sentinel-2 optical) flood
 inundation mapping under heterogeneous noise (Gaussian, speckle, impulsive, mixed).
 
@@ -26,7 +26,7 @@ This repository implements:
 ## Repository Structure
 
 ```
-DiTGAN-FloodMapping/
+TIDE-FloodMapping/
 ├── README.md
 ├── LICENSE
 ├── requirements.txt
@@ -61,8 +61,8 @@ DiTGAN-FloodMapping/
 ## Installation
 
 ```bash
-git clone https://github.com/<your-username>/DiTGAN-FloodMapping.git
-cd DiTGAN-FloodMapping
+git clone https://github.com/<your-username>/TIDE-FloodMapping.git
+cd TIDE-FloodMapping
 python -m venv venv && source venv/bin/activate
 pip install -r requirements.txt
 ```
@@ -115,7 +115,7 @@ Key stages, matching the paper's objective (Eq. 24–26):
 ```bash
 python -m src.evaluate \
     --config configs/default.yaml \
-    --checkpoint checkpoints/ditgan_best.pt \
+    --checkpoint checkpoints/tide_best.pt \
     --dataset_dir data/patches/Odisha/test
 ```
 
@@ -125,7 +125,7 @@ Reports F1, IoU (primary metrics) plus OA, BA, Precision, Recall, and Cohen's Ka
 
 ```bash
 python -m src.inference \
-    --checkpoint checkpoints/ditgan_best.pt \
+    --checkpoint checkpoints/tide_best.pt \
     --sentinel1 path/to/vh.tif \
     --sentinel2_green path/to/green.tif \
     --sentinel2_nir path/to/nir.tif \
@@ -137,7 +137,7 @@ python -m src.inference \
 If you use this code, please cite:
 
 ```bibtex
-@article{agrawal2026ditgan,
+@article{agrawal2026tide,
   title   = {A Generalized Diffusion Transformer Framework for Heterogeneous Noise
              Modeling in Multi-Modal Satellite Imagery for Flood Mapping},
   author  = {Agrawal, A. and Raman, B. and Khan, A.},
@@ -146,6 +146,4 @@ If you use this code, please cite:
 }
 ```
 
-## License
 
-Released under the MIT License — see [LICENSE](LICENSE).
